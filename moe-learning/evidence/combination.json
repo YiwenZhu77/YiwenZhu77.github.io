@@ -1,0 +1,39 @@
+{
+  "note": "SDK9.3 host and device, explicit Hcomm include compatibility and device debug info; simulation fixture only",
+  "environment": {
+    "ASCEND_HOME_PATH": "/home/yiwen.guest/Ascend-sim/cann-9.3.0",
+    "ASCEND_TOOLKIT_HOME": "/home/yiwen.guest/Ascend-sim/cann-9.3.0",
+    "ASCEND_OPP_PATH": "/home/yiwen.guest/Ascend-sim/cann-9.3.0/opp",
+    "ASCEND_CUSTOM_OPP_PATH": "/home/yiwen.guest/ascend-opp/wang-prefill-sdk93/vendors/customize",
+    "LD_LIBRARY_PATH": "/home/yiwen.guest/Ascend-sim/cann-9.3.0/lib64:/home/yiwen.guest/ascend-opp/wang-prefill-sdk93/vendors/customize/op_api/lib:/home/yiwen.guest/Ascend-sim/cann-9.3.0/lib64:/home/yiwen.guest/Ascend-sim/cann-9.3.0/lib64/plugin/opskernel:/home/yiwen.guest/Ascend-sim/cann-9.3.0/lib64/plugin/nnengine:/home/yiwen.guest/Ascend-sim/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/home/yiwen.guest/Ascend-sim/cann-9.3.0/devlib",
+    "HCCL_BUFFSIZE": "64",
+    "PYTHONPATH": "/home/yiwen.guest/ascend-work/sim-baseline/npu-simulator:/home/yiwen.guest/ascend-work/sim-baseline/npu-simulator:/home/yiwen.guest/Ascend-sim/cann-9.3.0/python/site-packages:/home/yiwen.guest/Ascend-sim/cann-9.3.0/opp/built-in/op_impl/ai_core/tbe:",
+    "NPUSIM_SOURCE": "/home/yiwen.guest/ascend-work/sim-baseline/npu-simulator",
+    "WANG_SIM_CCL_BUFFSIZE_MB": "64",
+    "WANG_SIM_CANONICAL_RESOURCE_TAG": "1",
+    "WANG_SIM_RETAIN_CONTEXT": "1",
+    "WANG_SIM_MODE": "pv"
+  },
+  "files": {
+    "/home/yiwen.guest/ascend-work/sim-baseline/wang-case/host-overlay-sdk93/build/libwang_sim_opapi.so": "ced05e3c1732b85ec73e486ed3110416f79ae59243cc9cf2ca80c9c9d99aac93",
+    "/home/yiwen.guest/Ascend-sim/cann-9.3.0/aarch64-linux/simulator/dav_3510/camodel/libhccl_fwk_camodel.so": "b78af8800f51d0cd0935026ef155dd341017d700486caba7a06363405eb3fc88",
+    "/home/yiwen.guest/ascend-work/sim-baseline/wang-case/build/wang_two_thread": "20f3f953f07b2991b7901cc4867abb0f6d94f1f6888a9d3adb9080e0ac5a7169",
+    "/home/yiwen.guest/ascend-work/sim-baseline/wang-case/wang_two_thread.cpp": "c451e87f02c472879dd4c7167263d22a568dd08b41db128da4979de130e5b0c0"
+  },
+  "sdk_version_evidence": {
+    "/home/yiwen.guest/Ascend-sim/cann-9.3.0/aarch64-linux/ascend_toolkit_install.info": "package_name=Ascend-cann-toolkit\nversion=9.3.0\ninnerversion=V100R001C13B066\ncompatible_version=[V100R001C15],[V100R001C23],[V100R001C10],[V100R001C11],[V100R001C12]\narch=aarch64\nos=linux\npath=/home/yiwen.guest/Ascend-sim/cann-9.3.0\n"
+  },
+  "core_filter": "0",
+  "simulation_mode": "pv",
+  "device_artifacts": {
+    "/home/yiwen.guest/ascend-opp/wang-prefill-sdk93/vendors/customize/op_impl/ai_core/tbe/kernel/ascend950/fused_deep_moe/FusedDeepMoe_3f7000238498721da782f9ff985f6c7c.json": "2df8f4e7c5980a82c680a919b6328e3928ae6af4632413ff519b56cf9a66e2ff",
+    "/home/yiwen.guest/ascend-opp/wang-prefill-sdk93/vendors/customize/op_impl/ai_core/tbe/kernel/ascend950/fused_deep_moe/FusedDeepMoe_3f7000238498721da782f9ff985f6c7c.o": "2e362d120487088759a21f373b33f255a4e771285a40f8e3571977717ef6e8eb",
+    "/home/yiwen.guest/ascend-opp/wang-prefill-sdk93/vendors/customize/op_impl/ai_core/tbe/kernel/ascend950/fused_deep_moe/FusedDeepMoe_47c09bcd940e057052e84b824a0686ac.json": "d7b34d7cf661f2b79a67a8a841fe79b3ee862a04cdc65890c3b883740d69beae",
+    "/home/yiwen.guest/ascend-opp/wang-prefill-sdk93/vendors/customize/op_impl/ai_core/tbe/kernel/ascend950/fused_deep_moe/FusedDeepMoe_47c09bcd940e057052e84b824a0686ac.o": "dac3fbdfd165929483647e9c55e0d003136700798a9daa75a528157bb5cdfe30",
+    "/home/yiwen.guest/ascend-opp/wang-prefill-sdk93/vendors/customize/op_impl/ai_core/tbe/kernel/ascend950/fused_deep_moe/FusedDeepMoe_e07fc94ed796f6769a1980f4d74c4d95.json": "6e24a18d691d83bd072f0c331961e993bfee9f05d4c967901d2aeae0d5fe25f5",
+    "/home/yiwen.guest/ascend-opp/wang-prefill-sdk93/vendors/customize/op_impl/ai_core/tbe/kernel/ascend950/fused_deep_moe/FusedDeepMoe_e07fc94ed796f6769a1980f4d74c4d95.o": "fff594b82c0570286f73073ab7461375623978429e3f94cb614b0e75c75f404b"
+  },
+  "npusim_version": "0.8.0",
+  "npusim_version_file": "/home/yiwen.guest/ascend-work/sim-baseline/npu-simulator/npusim/version.py",
+  "npusim_runtime_file": "/home/yiwen.guest/ascend-work/sim-baseline/npu-simulator/npusim/core/record/runtime.py"
+}
