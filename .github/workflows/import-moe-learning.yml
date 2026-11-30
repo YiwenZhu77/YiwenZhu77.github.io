@@ -1,0 +1,50 @@
+name: Import MoE learning export
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/import-moe-learning.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify reviewed static export
+        env:
+          ARCHIVE_URL: https://120.77.176.158:8444/pages-import.tar.gz
+          ARCHIVE_SHA256: 7fa6b0d7beab8a309afb5b0c3a0672fd032f354e5ef23f41cf8b35640790ca4b
+        run: |
+          test ! -e moe-learning
+          curl --fail --location --retry 3 --connect-timeout 15 --max-time 90 "$ARCHIVE_URL" -o /tmp/moe-learning.tar.gz
+          echo "$ARCHIVE_SHA256  /tmp/moe-learning.tar.gz" | sha256sum -c -
+          python3 - <<'PY'
+          import hashlib,json,tarfile
+          from pathlib import Path
+          with tarfile.open('/tmp/moe-learning.tar.gz') as t:
+              members=[m for m in t.getmembers() if m.name=='moe-learning' or m.name.startswith('moe-learning/')]
+              assert members
+              assert all(not m.issym() and not m.islnk() and (m.isfile() or m.isdir()) and '..' not in Path(m.name).parts for m in members)
+              t.extractall('.',members=members,filter='data')
+          root=Path('moe-learning')
+          for name,meta in json.loads((root/'publish-manifest.json').read_text())['files'].items():
+              p=root/name
+              assert p.stat().st_size==meta['bytes'],name
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==meta['sha256'],name
+          p=Path('.prettierignore')
+          text=p.read_text()
+          if 'moe-learning/**' not in text:
+              p.write_text(text.rstrip()+'\n\n# Frozen standalone MoE learning export\nmoe-learning/**\n')
+          PY
+      - name: Save isolated learning directory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- moe-learning .prettierignore
+          git diff --cached --check -- .prettierignore moe-learning/README.md moe-learning/NOTICE.md
+          git commit -m "feat: Add isolated MoE learning walkthrough and simulation timeline"
+          git push origin HEAD:main
